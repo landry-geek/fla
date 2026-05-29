@@ -49,23 +49,5 @@ spec:
         }
       }
     }
-
-    stage('Build image') {
-      steps {
-        container('docker') {
-          sh "docker build -t localhost:4000/pythontest:latest ."
-          sh "docker push localhost:4000/pythontest:latest"
-        }
-      }
-    }
-
-    stage('Deploy') {
-      steps {
-        container('kubectl') {
-          sh "kubectl apply -f ./kubernetes/deployment.yaml"
-          sh "kubectl apply -f ./kubernetes/service.yaml"
-        }
-      }
-    }
   }
 }
