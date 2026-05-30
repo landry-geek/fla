@@ -16,5 +16,9 @@ def hello_user(username):
 def feature_user(username):
     return 'Feature %s!\n' % username
 
+@app.route('/new-feature/')
+def new_feature():
+    return 'New Feature!\n'
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0')
